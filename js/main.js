@@ -93,7 +93,7 @@ $(function(){
     });
     
     async function downloadXLSX() {
-        const response = await fetch("https://nieo7.github.io/suntime/form/purchase.xlsx");
+        const response = await fetch("form/purchase.xlsx");
 		const data = await response.arrayBuffer();
         const blob = new Blob([data], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
         // 使用 URL.createObjectURL() 方法創建 Blob 對象的 URL
