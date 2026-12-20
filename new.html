@@ -60,7 +60,7 @@
   .hero { padding: 56px 0 40px; }
   .hero .wrap { display: grid; grid-template-columns: 1fr 1.15fr; gap: 48px; align-items: center; }
   .eyebrow { color: var(--orange); font-weight: 700; letter-spacing: .15em; font-size: .9rem; }
-  .hero h1 { font-family: var(--serif); font-size: clamp(2rem, 4.2vw, 3.1rem); line-height: 1.35; margin: .3em 0 .5em; color: var(--crust); }
+  .hero h1 { font-family: var(--serif); font-size: clamp(2rem, 4.2vw, 2.8rem); line-height: 1.35; margin: .3em 0 .5em; color: var(--crust); }
   .hero p { color: var(--muted); font-size: 1.05rem; margin: 0 0 1.8em; }
   .hero .actions { display: flex; gap: 12px; flex-wrap: wrap; }
   .hero-img { border-radius: 28px; overflow: hidden; box-shadow: var(--shadow); aspect-ratio: 4 / 3; background: var(--line); }
@@ -129,7 +129,11 @@
   /* ---------- 聯絡 ---------- */
   .contact { display: grid; grid-template-columns: 1fr 1fr 1.2fr; gap: 20px; align-items: stretch; }
   .contact a.box, .contact .box { background: var(--paper); border-radius: var(--radius); padding: 24px; text-align: center; text-decoration: none; box-shadow: var(--shadow); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; }
-  .contact img { width: 120px; height: 120px; object-fit: contain; }
+  .contact .logo { width: 72px; height: 72px; display: block; transition: transform .15s; }
+  .contact a.box { transition: transform .15s, box-shadow .15s; }
+  .contact a.box:hover { transform: translateY(-3px); }
+  .contact a.box:hover .logo { transform: scale(1.06); }
+  .contact .box .go { color: var(--orange); font-weight: 700; font-size: .9rem; }
   .contact .box strong { color: var(--crust); font-family: var(--serif); font-size: 1.1rem; }
   .contact .box span { color: var(--muted); font-size: .92rem; }
 
@@ -168,7 +172,7 @@
   <div class="wrap">
     <a class="logo" href="#top"><img src="img/sunlogo.png" alt="suntime 有時貝果"></a>
     <nav>
-      <a href="#menu">貝果菜單</a>
+      <a href="#menu">貝果口味</a>
       <a href="#how">訂購方式</a>
       <a href="#care">保存加熱</a>
       <a href="#contact">聯絡我們</a>
@@ -188,7 +192,7 @@
         <p>軟Q帶著些許嚼勁，少油少糖的健康選擇。<br>以讓家人安心食的心念，誠意手作每一顆貝果。</p>
         <div class="actions">
           <a class="btn btn-primary" href="https://order.suntime.cc/" target="_blank" rel="noopener">立即訂購</a>
-          <a class="btn btn-ghost" href="#menu">看看貝果菜單</a>
+          <a class="btn btn-ghost" href="#menu">看看貝果口味</a>
         </div>
       </div>
       <div class="hero-img"><img id="heroImg" src="img/mainImg_1.jpg" alt="有時貝果"></div>
@@ -224,10 +228,10 @@
     <div class="wrap">
       <div class="sec-head">
         <span class="eyebrow">MENU</span>
-        <h2>有時貝果菜單</h2>
+        <h2>有時貝果口味</h2>
         <p>每一款都是用心手作，價格以線上訂購頁為準</p>
       </div>
-      <div class="menu" id="menuGrid"><div class="menu-state">菜單載入中…</div></div>
+      <div class="menu" id="menuGrid"><div class="menu-state">貝果口味載入中…</div></div>
       <div class="menu-cta"><a class="btn btn-primary" href="https://order.suntime.cc/" target="_blank" rel="noopener">挑好了，去訂購</a></div>
     </div>
   </section>
@@ -311,12 +315,12 @@
       </div>
       <div class="contact">
         <a class="box" href="https://www.facebook.com/suntime17" target="_blank" rel="noopener">
-          <img src="img/qrFb.jpg" alt="Facebook QR code" loading="lazy">
-          <strong>Facebook 粉絲專頁</strong><span>@suntime17</span>
+          <svg class="logo" viewBox="0 0 48 48" role="img" aria-label="Facebook"><defs><clipPath id="fbClip"><circle cx="24" cy="24" r="24"/></clipPath></defs><circle cx="24" cy="24" r="24" fill="#1877F2"/><path clip-path="url(#fbClip)" fill="#fff" d="M26.6 48V31h5.3l.8-6.2h-6.1v-3.9c0-1.8.5-3 3.1-3h3.2v-5.5c-.6-.1-2.5-.2-4.6-.2-4.6 0-7.7 2.8-7.7 7.9v4.7h-5.2V31h5.2v17z"/></svg>
+          <strong>Facebook 粉絲專頁</strong><span>@suntime17</span><span class="go">點我前往粉絲專頁 →</span>
         </a>
-        <a class="box" href="http://line.me/ti/p/@oab1530d" target="_blank" rel="noopener">
-          <img src="img/line@800.png" alt="LINE QR code" loading="lazy">
-          <strong>LINE 官方帳號</strong><span>ID：@oab1530d</span>
+        <a class="box" href="https://line.me/ti/p/@oab1530d" target="_blank" rel="noopener">
+          <svg class="logo" viewBox="0 0 48 48" role="img" aria-label="LINE"><rect width="48" height="48" rx="11" fill="#06C755"/><path fill="#fff" d="M24 9C14.6 9 7 15.2 7 22.8c0 6.8 6 12.5 14.2 13.6.6.1 1.3.4 1.5.9.2.4.1 1.1 0 1.6l-.2 1.4c-.1.4-.3 1.6 1.4.9 1.7-.7 9.3-5.5 12.7-9.4C39 29.1 41 26.1 41 22.8 41 15.2 33.4 9 24 9z"/><text x="24" y="26.2" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="8.6" fill="#06C755">LINE</text></svg>
+          <strong>LINE 官方帳號</strong><span>ID：@oab1530d</span><span class="go">點我加入好友 →</span>
         </a>
         <div class="box">
           <div style="font-size:2.4rem;line-height:1">🥯</div>
@@ -391,7 +395,7 @@
     .catch(function () {
       grid.innerHTML = '';
       const s = el('div', 'menu-state');
-      s.append('菜單暫時無法載入，請直接前往 ');
+      s.append('貝果口味暫時無法載入，請直接前往 ');
       const a = el('a', null, '線上訂購頁'); a.href = 'https://order.suntime.cc/'; a.target = '_blank';
       s.append(a, ' 查看。');
       grid.appendChild(s);
